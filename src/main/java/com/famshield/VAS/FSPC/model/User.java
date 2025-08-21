@@ -1,5 +1,8 @@
 package com.famshield.VAS.FSPC.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -10,13 +13,15 @@ public class User {
     private Long id;
     private String username;
     private String password;
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Set<Role> roles = new HashSet<>();
 
-    public String getRole() {
-		return role;
+	
+	public Set<Role> getRoles() {
+		return roles;
 	}
-	public void setRole(String role) {
-		this.role = role;
+	public void setRoles(Set<Role> roles) {
+		this.roles = roles;
 	}
 	public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
